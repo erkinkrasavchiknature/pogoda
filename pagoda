@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Киім таңдау процесі</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background-color: #f0f0f0;
+  }
+  .container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  input, button {
+    padding: 8px;
+    margin: 5px 0;
+    width: 100%;
+  }
+  .output {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #e0f7fa;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Киім таңдау алгоритмі</h2>
+
+  <label>Ауа температурасын енгізіңіз (°C):</label>
+  <input type="number" id="temperature" placeholder="Мысалы, 15">
+
+  <button onclick="chooseClothes()">Киімді таңдау</button>
+
+  <div class="output" id="result"></div>
+</div>
+
+<script>
+  function chooseClothes() {
+    const temp = parseFloat(document.getElementById("temperature").value);
+    const resultDiv = document.getElementById("result");
+
+    if (isNaN(temp)) {
+      resultDiv.textContent = "Температураны енгізіңіз!";
+      return;
+    }
+
+    if (temp > 20) {
+      resultDiv.textContent = "Жеңіл киім киюге болады.";
+    } else if (temp > 10) {
+      resultDiv.textContent = "Жеңіл күртеше кию қажет.";
+    } else if (temp > 0) {
+      resultDiv.textContent = "Қалың күртеше кию қажет.";
+    } else {
+      resultDiv.textContent = "Суық киімдер (пальто, бас киім) кию қажет.";
+    }
+  }
+</script>
+
+</body>
+</html>
